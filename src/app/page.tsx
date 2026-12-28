@@ -141,15 +141,15 @@ export default function HomePage() {
           </div>
         </Stage>
 
-        <Stage id="highlights" enter>
+        <Stage id="work" enter>
           <div className="mx-auto max-w-6xl px-6 pt-28 pb-20 md:py-32">
             <h2 data-pop className="section-title">
-              Highlights
+              My work
             </h2>
             <div data-pop className="mt-10">
-              <Carousel label="Highlights" names={highlights.map(({ title }) => title)}>
+              <Carousel label="My work" names={highlights.map(({ title }) => title)}>
                 {highlights.map(({ slug, title, subtitle, cover }) => (
-                  <Link key={slug} href={`/highlights/${slug}`} className="highlight-card">
+                  <Link key={slug} href={`/work/${slug}`} className="highlight-card">
                     <span className="highlight-cover">
                       <HighlightCover cover={cover} sizes="(min-width: 660px) 488px, 74vw" />
                     </span>

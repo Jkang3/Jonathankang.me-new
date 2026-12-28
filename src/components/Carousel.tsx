@@ -3,7 +3,7 @@
 import { animate, motion, useMotionValue, useReducedMotion, useTransform, type MotionValue } from 'motion/react';
 import { Children, useEffect, useRef, useState, type ReactNode } from 'react';
 
-/** Kept between visits, so coming back from a highlight shows the card you opened. */
+/** Kept between visits, so coming back from a page shows the card you opened. */
 let lastCard = 0;
 
 /** Distance between card centres, as a share of a card's width. */
@@ -161,7 +161,7 @@ export default function Carousel({ label, names, children }: { label: string; na
       </motion.ul>
 
       <div className="mt-6 flex items-center justify-center gap-5">
-        <button type="button" className={arrow} aria-label="Previous highlight" onClick={() => goTo(target.current - 1)}>
+        <button type="button" className={arrow} aria-label="Previous card" onClick={() => goTo(target.current - 1)}>
           <Arrow path="M10 3L5 8l5 5" />
         </button>
         <div aria-hidden="true" className="flex gap-2.5">
@@ -172,7 +172,7 @@ export default function Carousel({ label, names, children }: { label: string; na
             />
           ))}
         </div>
-        <button type="button" className={arrow} aria-label="Next highlight" onClick={() => goTo(target.current + 1)}>
+        <button type="button" className={arrow} aria-label="Next card" onClick={() => goTo(target.current + 1)}>
           <Arrow path="M6 3l5 5-5 5" />
         </button>
       </div>

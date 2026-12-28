@@ -34,8 +34,8 @@ export default async function HighlightPage({ params }: Props) {
 
   return (
     <main id="main" tabIndex={-1} className="mx-auto max-w-6xl px-6 pt-28 pb-20 md:pt-32">
-      <Link href="/#highlights" className={`-my-2 inline-block py-2 ${textLink}`}>
-        All highlights
+      <Link href="/#work" className={`-my-2 inline-block py-2 ${textLink}`}>
+        All work
       </Link>
 
       <div className="mt-8 grid items-center gap-x-16 gap-y-10 md:grid-cols-2">
@@ -126,8 +126,8 @@ export default async function HighlightPage({ params }: Props) {
       )}
       <p className="mt-10 text-sm text-mist">{credit}</p>
 
-      <Link href={`/highlights/${next.slug}`} className="mt-16 block border-t border-line pt-8 text-mist hover:text-ink">
-        Next highlight
+      <Link href={`/work/${next.slug}`} className="mt-16 block border-t border-line pt-8 text-mist hover:text-ink">
+        Next up
         <span className="mt-1 block text-3xl font-medium tracking-[-0.02em] text-ink">{next.title}</span>
       </Link>
     </main>

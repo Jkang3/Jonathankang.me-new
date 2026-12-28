@@ -10,13 +10,13 @@ const sections = [
   { id: 'top', label: 'Home' },
   { id: 'about', label: 'About' },
   { id: 'experience', label: 'Experience' },
-  { id: 'highlights', label: 'Highlights' },
+  { id: 'work', label: 'My work' },
 ];
 
 const linkClass = (active: boolean) =>
-  `flex h-11 items-center rounded-lg px-2 transition-colors duration-150 hover:text-ink max-[374px]:px-1 max-[374px]:text-sm sm:px-3 ${active ? 'text-ink' : 'text-mist'}`;
+  `flex h-11 items-center whitespace-nowrap rounded-lg px-2 transition-colors duration-150 hover:text-ink max-[374px]:px-1 max-[374px]:text-sm sm:px-3 ${active ? 'text-ink' : 'text-mist'}`;
 
-/** Page links, with a dot that slides to the section on screen. Each highlight also has its own page. */
+/** Page links, with a dot that slides to the section on screen. Each piece of work also has its own page. */
 export default function SectionNav() {
   const pathname = usePathname();
   const home = pathname === '/';
@@ -27,7 +27,7 @@ export default function SectionNav() {
   const row = useRef<HTMLDivElement>(null);
   const [dotX, setDotX] = useState<number | null>(null);
   const reducedMotion = useReducedMotion();
-  const active = home ? current : pathname.startsWith('/highlights') ? 'highlights' : null;
+  const active = home ? current : pathname.startsWith('/work') ? 'work' : null;
   const leftHomeAt = useRef<number | null>(null);
   const previousPath = useRef(pathname);
   const followedLink = useRef(false);
