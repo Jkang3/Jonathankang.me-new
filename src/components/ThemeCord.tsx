@@ -5,7 +5,10 @@ import { useEffect, useRef, useSyncExternalStore, type PointerEvent as ReactPoin
 import { readTheme, spreadTheme, switchTheme, type Theme } from '@/lib/theme';
 
 /** How far the cord has to be pulled, in pixels, before letting go switches the theme. */
-const PULL_DISTANCE = 18;
+const PULL_DISTANCE = 20;
+
+/** Where the cord goes taut. It cannot be pulled any further, and springs back once let go. */
+const MAX_PULL = 40;
 
 /** The top of the page, for phone browser toolbars. Matches --color-night. */
 const TOOLBAR = { dark: '#0d1322', light: '#f5f7fc' };
@@ -91,8 +94,8 @@ export default function ThemeCord() {
       aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
       style={{ y, rotate }}
       drag="y"
-      dragConstraints={{ top: 0, bottom: 0 }}
-      dragElastic={{ top: 0, bottom: 0.4 }}
+      dragConstraints={{ top: 0, bottom: MAX_PULL }}
+      dragElastic={0}
       dragMomentum={false}
       onPointerEnter={sway}
       onPointerDown={() => {
@@ -102,7 +105,9 @@ export default function ThemeCord() {
         dragged.current = true;
       }}
       onDragEnd={() => {
-        if (y.get() > PULL_DISTANCE) toggle();
+        const pulled = y.get();
+        animate(y, 0, reducedMotion ? { duration: 0 } : { type: 'spring', stiffness: 500, damping: 18 });
+        if (pulled > PULL_DISTANCE) toggle();
       }}
       onKeyDown={() => {
         dragged.current = false;
