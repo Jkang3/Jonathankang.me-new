@@ -1,29 +1,20 @@
 'use client';
 
 import { animate, motion, useMotionValue, useReducedMotion } from 'motion/react';
-import { useRef, useSyncExternalStore, type PointerEvent as ReactPointerEvent } from 'react';
-
-type Theme = 'dark' | 'light';
+import { useEffect, useRef, useSyncExternalStore, type PointerEvent as ReactPointerEvent } from 'react';
+import { readTheme, spreadTheme, switchTheme, type Theme } from '@/lib/theme';
 
 /** How far the cord has to be pulled, in pixels, before letting go switches the theme. */
 const PULL_DISTANCE = 18;
 
-const readTheme = (): Theme => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
+/** The top of the page, for phone browser toolbars. Matches --color-night. */
+const TOOLBAR = { dark: '#0d1322', light: '#f5f7fc' };
 
 const subscribe = (onChange: () => void) => {
   const observer = new MutationObserver(onChange);
-  observer.observe(document.documentElement, { attributeFilter: ['data-theme'] });
+  observer.observe(document.documentElement, { attributeFilter: ['data-theme', 'data-lamp'] });
   return () => observer.disconnect();
 };
-
-function applyTheme(theme: Theme) {
-  document.documentElement.dataset.theme = theme;
-  try {
-    localStorage.setItem('theme', theme);
-  } catch {
-    // Storage can be blocked. The switch still works for this visit.
-  }
-}
 
 /** A lamp cord that switches the theme: a crescent moon in the dark, a full sun in the light. */
 export default function ThemeCord() {
@@ -34,43 +25,50 @@ export default function ThemeCord() {
   const reducedMotion = useReducedMotion();
   const theme = useSyncExternalStore<Theme>(subscribe, readTheme, () => 'dark');
 
+  useEffect(() => {
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', TOOLBAR[theme]);
+  }, [theme]);
+
   const toggle = () => {
-    const next: Theme = readTheme() === 'dark' ? 'light' : 'dark';
     const button = ref.current;
     if (!button || reducedMotion || !document.startViewTransition) {
-      applyTheme(next);
+      switchTheme();
       return;
     }
-
-    // The new theme spreads out from the end of the cord. globals.css animates the circle from these values,
-    // so it is in place from the very first frame of the transition.
     const box = button.getBoundingClientRect();
-    const cx = box.left + box.width / 2;
-    const cy = box.top + box.height / 2;
-    const radius = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy));
-    const root = document.documentElement;
-    root.style.setProperty('--reveal-x', `${cx}px`);
-    root.style.setProperty('--reveal-y', `${cy}px`);
-    root.style.setProperty('--reveal-radius', `${radius}px`);
-    const transition = document.startViewTransition(() => applyTheme(next));
-    transition.ready.catch(() => {}); // Skipped, for example by a second click. The theme still changes.
+    spreadTheme(box.left + box.width / 2, box.top + box.height / 2);
+  };
 
-    // Browsers send every press to the root element during a view transition, so catch the ones on the cord here.
+  const tug = () => {
+    if (!reducedMotion) animate(y, [null, 16, 0], { duration: 0.35, ease: 'easeOut' });
+    toggle();
+  };
+  const latestTug = useRef(tug);
+  useEffect(() => {
+    latestTug.current = tug;
+  });
+
+  // Browsers send every press to the root element during a view transition, so catch the ones on the cord here.
+  useEffect(() => {
+    const spreading = () => 'lamp' in document.documentElement.dataset;
     const catchPress = (event: PointerEvent) => {
+      const button = ref.current;
+      if (!button || !spreading() || button.contains(event.target as Node)) return;
       const { left, right, top, bottom } = button.getBoundingClientRect();
       if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) return;
-      toggle();
+      latestTug.current();
+    };
+    // Chrome can hang if a text selection starts during a view transition.
+    const blockSelection = (event: Event) => {
+      if (spreading()) event.preventDefault();
     };
     window.addEventListener('pointerdown', catchPress, true);
-    // Chrome can hang if a text selection starts during a view transition.
-    const blockSelection = (event: Event) => event.preventDefault();
     window.addEventListener('selectstart', blockSelection, true);
-    const release = () => {
+    return () => {
       window.removeEventListener('pointerdown', catchPress, true);
       window.removeEventListener('selectstart', blockSelection, true);
     };
-    transition.finished.then(release, release);
-  };
+  }, []);
 
   /** A light breeze: the chain swings away from the pointer, then settles. */
   const sway = (event: ReactPointerEvent) => {
@@ -82,8 +80,7 @@ export default function ThemeCord() {
 
   const handleClick = () => {
     if (dragged.current) return;
-    if (!reducedMotion) animate(y, [0, 16, 0], { duration: 0.35, ease: 'easeOut' });
-    toggle();
+    tug();
   };
 
   return (

@@ -13,8 +13,8 @@ export default function Reveal({ as = 'div', children, className, delay = 0, blu
     <MotionConfig reducedMotion="user">
       <Tag
         className={className}
-        initial={{ opacity: 0, y: 12, filter: `blur(${blur}px)` }}
-        animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+        initial={{ opacity: 0, y: 12, ...(blur && { filter: `blur(${blur}px)` }) }}
+        animate={{ opacity: 1, y: 0, ...(blur && { filter: 'blur(0px)' }) }}
         transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
       >
         {children}

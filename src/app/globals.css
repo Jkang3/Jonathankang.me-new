@@ -33,6 +33,34 @@ html[data-theme="light"] {
 html {
   color-scheme: dark;
   background: var(--color-night-end);
+  /* Keeps links and focused controls clear of the fixed header. */
+  scroll-padding-top: 5rem;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a,
+button {
+  touch-action: manipulation;
+}
+
+/* Sections take focus after a jump so Tab continues from there. They are not controls, so no ring. */
+main:focus-visible,
+section:focus-visible {
+  outline: none;
+}
+
+/* The header has no edge: a light blur and tint fade out under the links. SectionTransitions sets --tint. */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--color-ring) 80%, transparent) 40%, transparent);
+  backdrop-filter: blur(3px);
+  mask-image: linear-gradient(to bottom, #000 50%, transparent);
+  opacity: var(--tint, 0);
+  transition: opacity 200ms;
+  pointer-events: none;
 }
 
 /* The logo and social icons are white image files. */
@@ -41,7 +69,7 @@ html[data-theme="light"] .white-art {
 }
 
 body {
-  background: linear-gradient(to bottom, var(--color-night), var(--color-night-end));
+  background: var(--color-ring);
   color: var(--color-ink);
   font-family: var(--font-geist-sans), system-ui, sans-serif;
 }
@@ -99,7 +127,8 @@ body {
   transition: transform 450ms var(--ease-settle);
 }
 
-html[data-theme="light"] .theme-cord-bite {
+html[data-theme="light"]:not([data-lamp="dark"]) .theme-cord-bite,
+html[data-lamp="light"] .theme-cord-bite {
   transform: translate(20px, -8px);
 }
 
@@ -110,7 +139,7 @@ html[data-theme="light"] .theme-cord-bite {
   }
 }
 
-/* ThemeCord sets the --reveal values, and the new theme grows from the cord as a circle. */
+/* lib/theme.ts draws the spreading circles into --reveal and ends the transition itself. */
 ::view-transition {
   pointer-events: none;
 }
@@ -122,16 +151,33 @@ html[data-theme="light"] .theme-cord-bite {
 }
 
 ::view-transition-new(root) {
-  animation: theme-reveal 1100ms cubic-bezier(0.4, 0, 0.6, 1) both;
+  clip-path: var(--reveal);
+  /* Changes nothing, but keeps the transition open while circles are spreading. */
+  animation: theme-hold 1s infinite;
 }
 
-@keyframes theme-reveal {
-  from {
-    clip-path: circle(0px at var(--reveal-x) var(--reveal-y));
-  }
+@keyframes theme-hold {
   to {
-    clip-path: circle(var(--reveal-radius) at var(--reveal-x) var(--reveal-y));
+    opacity: 1;
   }
+}
+
+html[data-instant] * {
+  transition: none !important;
+}
+
+/* The lamp sits above the circles, so it stays live and moves with every pull. */
+.theme-cord {
+  view-transition-name: theme-cord;
+}
+
+::view-transition-group(theme-cord),
+::view-transition-new(theme-cord) {
+  animation: none;
+}
+
+::view-transition-old(theme-cord) {
+  display: none;
 }
 
 /* Dots after the name loop through ".", ".." and "...". They always take up space, so nothing shifts. */
@@ -157,6 +203,75 @@ html[data-theme="light"] .theme-cord-bite {
 @keyframes dot-3 {
   0% { opacity: 0; }
   66.67%, 100% { opacity: 1; }
+}
+
+/* Sections. Each hands over to the next in place: the old one is held still and fades, then the new one, which
+   sits on top of it, appears in the same spot. SectionTransitions sets --gone and --stage-height. */
+.stage-body {
+  position: relative;
+  min-height: 100lvh;
+  overflow: clip;
+  background: var(--color-ring);
+}
+
+.stage-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, var(--color-night), var(--color-ring));
+  opacity: calc(1 - var(--gone, 0));
+}
+
+.stage-hero > * {
+  position: relative;
+}
+
+.site-footer {
+  background: linear-gradient(to bottom, var(--color-ring), var(--color-night-end));
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .stage {
+    /* How much scrolling a handover takes. */
+    --handover: 80lvh;
+    position: relative;
+    pointer-events: none;
+  }
+
+  .stage-body {
+    pointer-events: auto;
+  }
+
+  /* Room to scroll while a section is held. */
+  .stage[data-exit]::after,
+  .stage[data-enter] .stage-out::after {
+    content: "";
+    display: block;
+    height: var(--handover);
+  }
+
+  .stage[data-exit] .stage-out {
+    position: sticky;
+    top: calc(100lvh - var(--stage-height, 100lvh));
+  }
+
+  .stage[data-enter] {
+    margin-top: calc(-100lvh - var(--handover));
+    /* Links land where the section has fully appeared. */
+    scroll-margin-top: calc(-5rem - var(--handover));
+  }
+
+  .stage[data-enter] .stage-body {
+    position: sticky;
+    top: 0;
+    clip-path: circle(0);
+  }
+}
+
+@media (scripting: none), (prefers-reduced-motion: reduce) {
+  .stage {
+    scroll-margin-top: -5rem;
+  }
 }
 
 /* Portrait: the disc clips the gown, while the head rises past its top edge. */

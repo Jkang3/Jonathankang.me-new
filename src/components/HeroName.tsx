@@ -6,7 +6,7 @@ const reveal = { trigger: 'load', blur: 6, distance: 12, direction: 'bottom' } a
 /** The name, followed by dots that loop like a typing indicator. */
 export default function HeroName() {
   return (
-    <span className="-ml-[0.05em] block">
+    <span translate="no" className="-ml-[0.05em] block">
       <BlurText text="Jonathan" {...reveal} />{' '}
       <span className="flex">
         <BlurText text="Kang" {...reveal} />

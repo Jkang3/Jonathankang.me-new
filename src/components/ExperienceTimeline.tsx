@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, useReducedMotion, useScroll, useSpring } from 'motion/react';
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
 import Image from 'next/image';
 import { useRef } from 'react';
 import { VerticalTimeline, VerticalTimelineElement } from 'react-vertical-timeline-component';
@@ -36,15 +36,20 @@ const jobs = [
 export default function ExperienceTimeline() {
   const ref = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 60%', 'end 60%'] });
-  const smoothed = useSpring(scrollYProgress, { stiffness: 200, damping: 40 });
+  const { scrollY } = useScroll();
+  // Measured live, because the section is held in place for part of the scroll.
+  const progress = useTransform(scrollY, () => {
+    const box = ref.current?.getBoundingClientRect();
+    return box ? Math.min(1, Math.max(0, (window.innerHeight * 0.6 - box.top) / box.height)) : 0;
+  });
+  const smoothed = useSpring(progress, { stiffness: 200, damping: 40 });
 
   return (
     <div ref={ref} className="experience">
       <motion.div
         aria-hidden="true"
         className="experience-progress"
-        style={{ scaleY: reducedMotion ? scrollYProgress : smoothed }}
+        style={{ scaleY: reducedMotion ? progress : smoothed }}
       />
       <VerticalTimeline lineColor="var(--color-line)">
         {jobs.map((job) => (

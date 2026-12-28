@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -22,6 +22,8 @@ export const metadata: Metadata = {
     images: [{ url: "/images/og.jpg", width: 1200, height: 630, alt: "Jonathan Kang" }],
   },
 };
+
+export const viewport: Viewport = { themeColor: "#0d1322" };
 
 export default function RootLayout({
   children,
