@@ -46,6 +46,9 @@ export default function SectionNav() {
     const update = () => {
       header.current?.parentElement?.style.setProperty('--tint', `${Math.min(1, Math.max(0, window.scrollY / 160))}`);
       // The scroll to the top of the next page can arrive before this page is gone.
+      const root = document.documentElement;
+      const edge = window.scrollY > (root.scrollHeight - window.innerHeight) / 2 ? 'bottom' : 'top';
+      if (root.dataset.edge !== edge) root.dataset.edge = edge;
       if (!home || window.location.pathname !== '/') return;
       leftHomeAt.current = window.scrollY;
       const passed = sections.filter(({ id }) => {

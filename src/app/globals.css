@@ -32,10 +32,19 @@ html[data-theme="light"] {
 
 html {
   color-scheme: dark;
-  background: var(--color-night-end);
+  /* Shows when you scroll past either end, so it matches the page there. SectionNav sets data-edge. */
+  background: var(--color-ring);
   /* Keeps links and focused controls clear of the fixed header. */
   scroll-padding-top: 5rem;
   -webkit-tap-highlight-color: transparent;
+}
+
+html:has(.stage-hero) {
+  background: var(--color-night);
+}
+
+html[data-edge="bottom"] {
+  background: var(--color-night-end);
 }
 
 a,
