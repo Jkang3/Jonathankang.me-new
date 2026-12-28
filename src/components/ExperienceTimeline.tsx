@@ -20,7 +20,7 @@ const jobs = [
     company: 'Keysight Technologies, San Francisco, CA',
     date: 'May 2024 – Aug 2024',
     summary:
-      'Built Angular and TypeScript tools to view, filter and export spectrum recordings, and set up PostgreSQL sync across machines.',
+      'Built Angular and TypeScript components for viewing, filtering and exporting spectrum recordings, including data tables and API-driven exports. Set up secure remote connections to keep PostgreSQL databases in sync across machines.',
     logo: { src: '/keysight.png', width: 48, height: 48 },
   },
   {
@@ -28,7 +28,7 @@ const jobs = [
     company: 'Multimedia, Atlanta, GA',
     date: 'May 2023 – Aug 2023',
     summary:
-      'Built a React and Next.js publishing frontend with a markdown editor, backed by MongoDB on AWS Lambda.',
+      'Developed a responsive React, Next.js and Tailwind frontend with a built-in markdown editor that made publishing faster. Built the serverless backend on AWS Lambda, connected to MongoDB.',
     logo: { src: '/multimedia.png', width: 52, height: 52 },
   },
 ];
