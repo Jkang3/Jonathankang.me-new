@@ -28,7 +28,7 @@ export const highlights: Highlight[] = [
     title: 'Threads Communities',
     subtitle: 'Meta, Threads for iOS',
     cover: {
-      src: '/highlights/communities.jpg',
+      src: '/covers/communities.jpg',
       alt: 'Threads screens showing NBA Threads and Book Threads, with community tags on posts and profiles',
       width: 1440,
       height: 1080,
@@ -47,14 +47,14 @@ export const highlights: Highlight[] = [
     ],
     gallery: [
       {
-        src: '/highlights/communities-search.jpg',
+        src: '/covers/communities-search.jpg',
         alt: 'Searching for “nba” on Threads, with the NBA Threads community at the top of the results',
         width: 1400,
         height: 1214,
         caption: 'Communities come up in search',
       },
       {
-        src: '/highlights/communities-like.jpg',
+        src: '/covers/communities-like.jpg',
         alt: 'A post in NBA Threads with a basketball in place of the heart',
         width: 1400,
         height: 1214,
@@ -75,7 +75,7 @@ export const highlights: Highlight[] = [
     title: 'Community Champions',
     subtitle: 'Meta, Threads for iOS',
     cover: {
-      src: '/highlights/champions.jpg',
+      src: '/covers/champions.jpg',
       alt: 'A post in Film Threads with a Community champion label under the author’s name',
       width: 680,
       height: 510,
