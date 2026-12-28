@@ -49,7 +49,7 @@ section:focus-visible {
   outline: none;
 }
 
-/* The header has no edge: a light blur and tint fade out under the links. SectionTransitions sets --tint. */
+/* The header has no edge: a light blur and tint fade out under the links. SectionNav sets --tint. */
 .site-header::before {
   content: "";
   position: absolute;
@@ -431,6 +431,313 @@ html[data-theme="light"] .card-stand {
   object-fit: cover;
 }
 
+/* Highlights: rounded cards that open a page each. */
+.highlight-card {
+  display: block;
+  height: 100%;
+  padding: 12px;
+  border-radius: 32px;
+  background: var(--color-card);
+  transition: transform 200ms var(--ease-settle);
+}
+
+.highlight-card:hover {
+  transform: translateY(-4px);
+}
+
+.highlight-card:active {
+  transform: scale(0.99);
+}
+
+.highlight-cover {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: 20px;
+  background: #000;
+}
+
+/* Highlights carousel: every card is stacked in the middle, and Carousel moves each to its place. */
+.carousel {
+  display: grid;
+  justify-content: center;
+  /* Also limited by height, so the arrows stay on screen on short laptops. */
+  grid-template-columns: min(78vw, 32rem, max(16rem, 60svh - 2rem));
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.carousel > li {
+  grid-area: 1 / 1;
+  pointer-events: none;
+}
+
+.carousel > li > div {
+  pointer-events: auto;
+}
+
+.carousel-side .highlight-card:hover,
+.carousel-side .highlight-card:active {
+  transform: none;
+}
+
+/* Trends: the Threads search screen, redrawn. Its colours are the app's, so they stay the same in both themes. */
+.trends-phone {
+  container-type: inline-size;
+  aspect-ratio: 9 / 19.5;
+  overflow: hidden;
+  border-radius: 11% / 5%;
+  background: #fff;
+  color: #000;
+}
+
+.trends-screen {
+  padding: 4cqw 5cqw;
+  font-size: 3.7cqw;
+  line-height: 1.4;
+}
+
+.trends-status {
+  padding-left: 5cqw;
+  font-weight: 600;
+}
+
+.trends-heading {
+  margin-top: 5cqw;
+  font-size: 7.6cqw;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.trends-search {
+  margin: 3cqw 0 5cqw;
+  padding: 2.6cqw 4cqw;
+  border-radius: 3cqw;
+  background: #f3f3f3;
+  color: #8a8a8a;
+}
+
+.trends-title,
+.trends-note,
+.trends-posts {
+  color: #8a8a8a;
+}
+
+.trends-note {
+  font-size: 3.2cqw;
+}
+
+[data-version="after"] .trends-title:not(.trends-follow) {
+  color: #000;
+  font-size: 4.4cqw;
+  font-weight: 700;
+}
+
+[data-version="after"] .trends-title:not(.trends-follow) span {
+  margin-left: -1.2cqw;
+  padding: 0.4cqw 1.2cqw;
+  border-radius: 1cqw;
+  background: #f4e23c;
+}
+
+.trends-cell {
+  display: flex;
+  justify-content: space-between;
+  gap: 4cqw;
+  padding: 4.6cqw 0;
+  border-bottom: 1px solid #ececec;
+  color: #6f6f6f;
+}
+
+.trends-cell b,
+.trends-person b {
+  font-weight: 600;
+  color: #000;
+}
+
+.trends-cell i {
+  flex: none;
+  width: 14cqw;
+  height: 17cqw;
+  border-radius: 3cqw;
+}
+
+[data-version="before"] .trends-posts {
+  display: block;
+  margin-top: 2.6cqw;
+  font-size: 3.2cqw;
+}
+
+[data-version="after"] .trends-cell {
+  padding: 3.2cqw 0;
+}
+
+[data-version="after"] .trends-cell i {
+  width: 11.5cqw;
+  height: 11.5cqw;
+}
+
+.trends-more {
+  display: flex;
+  align-items: center;
+  gap: 1.6cqw;
+  padding: 4cqw 0;
+  font-weight: 600;
+}
+
+.trends-more svg {
+  width: 3cqw;
+}
+
+.trends-follow {
+  margin-inline: -5cqw;
+  padding: 4cqw 5cqw 0;
+  border-top: 1px solid #ececec;
+}
+
+.trends-person {
+  display: flex;
+  align-items: center;
+  gap: 3cqw;
+  margin-top: 3cqw;
+  color: #6f6f6f;
+}
+
+.trends-person i {
+  width: 10cqw;
+  height: 10cqw;
+  border-radius: 50%;
+  background: #4d7a68;
+}
+
+.trends-person span {
+  margin-left: auto;
+  padding: 2cqw 7cqw;
+  border-radius: 2.4cqw;
+  background: #000;
+  color: #fff;
+  font-weight: 600;
+}
+
+.trends-cover {
+  position: absolute;
+  inset: 0;
+}
+
+/* Tilted to match Meta's pictures on the other covers. */
+.trends-cover .trends-phone {
+  position: absolute;
+  width: 47%;
+  transform: rotate(-14deg);
+}
+
+.trends-cover [data-version="before"] {
+  top: 26%;
+  left: 5%;
+}
+
+.trends-cover [data-version="after"] {
+  top: -9%;
+  left: 50%;
+}
+
+.trends-comparison {
+  display: flex;
+  justify-content: center;
+  gap: 8%;
+  margin-top: 5rem;
+  padding: clamp(1.5rem, 6vw, 4.5rem) 6% clamp(1.25rem, 3vw, 2.25rem);
+  border-radius: 28px;
+  background: #000;
+}
+
+.trends-comparison figure {
+  width: min(100%, 20rem);
+}
+
+.trends-comparison figcaption {
+  margin-top: 1.25rem;
+  text-align: center;
+  color: #fff;
+}
+
+/* Metrics: split-flap tiles. The top half of the old digit falls, then the bottom half of the new one lands. */
+.flip-number {
+  position: relative;
+  display: inline-block;
+  font-size: 3.5rem;
+  font-weight: 500;
+  line-height: 5rem;
+}
+
+.flip-tiles {
+  display: flex;
+  gap: 4px;
+}
+
+.flip-digit {
+  position: relative;
+  width: 3.5rem;
+  height: 5rem;
+  perspective: 20rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.flip-half {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  background: var(--color-card);
+  backface-visibility: hidden;
+}
+
+.flip-top {
+  clip-path: inset(0 0 calc(50% + 0.5px));
+}
+
+.flip-bottom {
+  clip-path: inset(calc(50% + 0.5px) 0 0);
+}
+
+.flip-fall {
+  animation: flip-fall calc(var(--flip) / 2) ease-in both;
+}
+
+.flip-land {
+  animation: flip-land calc(var(--flip) / 2) calc(var(--flip) / 2) ease-out both;
+}
+
+@keyframes flip-fall {
+  to {
+    transform: rotateX(-90deg);
+  }
+}
+
+@keyframes flip-land {
+  from {
+    transform: rotateX(90deg);
+  }
+}
+
+/* The plain number, for screen readers, and for everyone when scripts are off. */
+@media (scripting: enabled) {
+  .flip-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+@media (scripting: none) {
+  .flip-tiles {
+    display: none;
+  }
+}
+
 /* Timeline: restyles react-vertical-timeline-component. The id outranks the library's selectors. */
 .experience {
   position: relative;
@@ -559,6 +866,12 @@ html[data-theme="light"] .card-stand {
 
   .theme-cord-bite {
     transition: none;
+  }
+
+  .flip-fall,
+  .flip-land {
+    animation-duration: 0s;
+    animation-delay: 0s;
   }
 
   #experience .vertical-timeline--animate .bounce-in {

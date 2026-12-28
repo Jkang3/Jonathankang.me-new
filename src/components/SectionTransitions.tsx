@@ -26,7 +26,6 @@ export default function SectionTransitions() {
       content: root.querySelector<HTMLElement>('.stage-body > *')!,
       items: [...root.querySelectorAll<HTMLElement>('[data-pop]')],
     }));
-    const header = document.querySelector<HTMLElement>('.site-header');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     let frame = 0;
 
@@ -40,7 +39,6 @@ export default function SectionTransitions() {
 
     const draw = () => {
       frame = 0;
-      header?.style.setProperty('--tint', `${clamp(window.scrollY / 160)}`);
       const progress = stages.map((stage) => (reduced.matches ? 1 : progressOf(stage)));
 
       stages.forEach(({ body, content, items }, index) => {

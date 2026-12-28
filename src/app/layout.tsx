@@ -1,5 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import SectionNav from "@/components/SectionNav";
+import SiteFooter from "@/components/SiteFooter";
+import ThemeCord from "@/components/ThemeCord";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -49,7 +52,18 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        <a
+          href="#main"
+          className="fixed top-4 left-4 z-70 -translate-y-24 rounded-full bg-ink px-5 py-2.5 font-medium text-night focus-visible:translate-y-0"
+        >
+          Skip to content
+        </a>
+        <header className="site-header fixed inset-x-0 top-0 z-50">
+          <SectionNav />
+        </header>
+        <ThemeCord />
         {children}
+        <SiteFooter />
       </body>
     </html>
   );

@@ -1,20 +1,15 @@
 import Image from 'next/image';
 import type { ReactNode } from 'react';
+import Link from 'next/link';
 import CardStand from '@/components/CardStand';
+import Carousel from '@/components/Carousel';
 import ExperienceTimeline from '@/components/ExperienceTimeline';
 import HeroName from '@/components/HeroName';
+import HighlightCover from '@/components/HighlightCover';
 import Reveal from '@/components/Reveal';
-import SectionNav from '@/components/SectionNav';
 import SectionTransitions from '@/components/SectionTransitions';
-import ThemeCord from '@/components/ThemeCord';
-
-const EMAIL = 'mailto:jkangg3@gmail.com';
-
-const socials = [
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/jonathankang3/', icon: '/linkedin.png' },
-  { label: 'Email', href: EMAIL, icon: '/email.png' },
-  { label: 'GitHub', href: 'https://github.com/Jkang3', icon: '/github.png' },
-];
+import SocialLinks, { EMAIL } from '@/components/SocialLinks';
+import { highlights } from '@/lib/highlights';
 
 const interests = [
   {
@@ -42,29 +37,6 @@ const interests = [
   },
 ];
 
-function SocialLinks() {
-  return (
-    <ul className="flex items-center gap-1">
-      {socials.map(({ label, href, icon }) => {
-        const external = href.startsWith('http');
-        return (
-          <li key={label}>
-            <a
-              href={href}
-              target={external ? '_blank' : undefined}
-              rel={external ? 'noopener noreferrer' : undefined}
-              aria-label={label}
-              className="flex size-12 items-center justify-center rounded-full opacity-80 transition-opacity duration-150 hover:opacity-100"
-            >
-              <Image src={icon} alt="" width={32} height={32} className="white-art" />
-            </a>
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
-
 type StageProps = { id: string; enter?: boolean; exit?: boolean; className?: string; children: ReactNode };
 
 /** A section that takes part in the scroll handover. See SectionTransitions. */
@@ -81,16 +53,6 @@ function Stage({ id, enter, exit, className = '', children }: StageProps) {
 export default function HomePage() {
   return (
     <>
-      <a
-        href="#main"
-        className="fixed top-4 left-4 z-70 -translate-y-24 rounded-full bg-ink px-5 py-2.5 font-medium text-night focus-visible:translate-y-0"
-      >
-        Skip to content
-      </a>
-      <header className="site-header fixed inset-x-0 top-0 z-50">
-        <SectionNav />
-      </header>
-      <ThemeCord />
       <SectionTransitions />
 
       <main id="main" tabIndex={-1}>
@@ -170,7 +132,7 @@ export default function HomePage() {
           </div>
         </Stage>
 
-        <Stage id="experience" enter>
+        <Stage id="experience" enter exit>
           <div className="mx-auto max-w-6xl px-6 pt-28 pb-20 md:py-32">
             <h2 data-pop className="section-title mb-12 md:mb-16">Experience</h2>
             <div data-pop className="origin-top">
@@ -178,12 +140,31 @@ export default function HomePage() {
             </div>
           </div>
         </Stage>
+
+        <Stage id="highlights" enter>
+          <div className="mx-auto max-w-6xl px-6 pt-28 pb-20 md:py-32">
+            <h2 data-pop className="section-title">
+              Highlights
+            </h2>
+            <div data-pop className="mt-10">
+              <Carousel label="Highlights" names={highlights.map(({ title }) => title)}>
+                {highlights.map(({ slug, title, subtitle, cover }) => (
+                  <Link key={slug} href={`/highlights/${slug}`} className="highlight-card">
+                    <span className="highlight-cover">
+                      <HighlightCover cover={cover} sizes="(min-width: 660px) 488px, 74vw" />
+                    </span>
+                    <span className="block px-4 pt-5 pb-4">
+                      <span className="block text-xl font-medium">{title}</span>
+                      <span className="mt-1 block text-mist">{subtitle}</span>
+                    </span>
+                  </Link>
+                ))}
+              </Carousel>
+            </div>
+          </div>
+        </Stage>
       </main>
 
-      <footer className="site-footer flex flex-col items-center gap-4 px-6 pt-8 pb-20">
-        <Image src="/mylogo.png" alt="Jonathan Kang" width={240} height={240} className="signoff white-art" />
-        <SocialLinks />
-      </footer>
     </>
   );
 }
